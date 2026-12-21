@@ -105,7 +105,7 @@ footer p{margin:4px 0}
 
 <footer>
   <p id="footDisclosure"></p>
-  <p>가격과 재고는 판매처에서 변동될 수 있어요. 이 사이트는 해당 아이돌 및 소속사와 관련이 없는 팬 정보 사이트입니다.</p>
+  <p>기재된 가격은 정가 기준 가격입니다. 이 사이트는 해당 아이돌 및 소속사와 관련이 없는 팬 제작 비공식 사이트입니다.</p>
 </footer>
 
 <div class="overlay" id="overlay" aria-hidden="true">
@@ -122,11 +122,11 @@ footer p{margin:4px 0}
      (예: members 에 "지수" 추가, parts 에서 "가방" 삭제)
    - 이름을 바꾸면 아래 아이템 목록의 같은 이름도 함께 바꿔야 필터에 잡혀요. */
 const SETTINGS = {
-  siteTitle: "아이돌 패션 아이템 모음",
-  siteDesc: "샘플그룹이 입은 옷, 어디 거야? 멤버별로 한눈에 찾아보세요.",
-  members: ["하나", "유리", "소라", "미나"],
+  siteTitle: "투어스 옷장 파헤치기!",
+  siteDesc: "투어스가 입은 옷, 어디 거야? 손쉽게 최애를 손민수하기!",
+  members: ["신유", "도훈", "영재", "한진", "지훈", "경민"],
   situations: ["사복", "스케줄"],
-  parts: ["상의", "하의", "아우터", "신발", "가방", "액세서리"],
+  parts: ["아우터", "상의", "하의", "신발", "모자", "가방", "기타"],
   disclosure: "이 사이트의 일부 링크는 제휴(파트너스) 링크이며, 구매 시 운영자가 일정 수수료를 지급받을 수 있습니다.",
 
   /* 인기순(클릭 많은 순)을 쓰려면 아래에 클릭 집계 주소를 넣어야 해요.
@@ -153,27 +153,6 @@ const ITEMS = [
   { id:"i008", member:"미나", situation:"스케줄", part:"가방", name:"미니 크로스백 (샘플)", brand:"브랜드F", price:89000, added:"2026-12-22",
     image:"", links:["https://www.coupang.com"], post:"https://www.instagram.com",
     alt:[{name:"비슷한 미니 크로스백", url:"https://www.coupang.com"}], note:"출근길 직캠에서 착용" },
-  { id:"i007", member:"소라", situation:"사복", part:"신발", name:"청키 스니커즈 (샘플)", brand:"브랜드E", price:129000, added:"2026-12-21",
-    image:"", links:["https://www.musinsa.com","https://www.coupang.com"], post:"https://www.youtube.com",
-    alt:[], note:"" },
-  { id:"i006", member:"유리", situation:"스케줄", part:"아우터", name:"숏 패딩 점퍼 (샘플)", brand:"브랜드D", price:189000, added:"2026-12-20",
-    image:"", links:["https://www.musinsa.com"], post:"https://www.instagram.com",
-    alt:[{name:"가격 낮춘 비슷한 패딩", url:"https://www.musinsa.com"}], note:"" },
-  { id:"i005", member:"하나", situation:"사복", part:"액세서리", name:"울 머플러 (샘플)", brand:"브랜드C", price:35000, added:"2026-12-19",
-    image:"", links:["https://www.coupang.com"], post:"https://www.instagram.com",
-    alt:[], note:"" },
-  { id:"i004", member:"미나", situation:"사복", part:"하의", name:"와이드 데님 팬츠 (샘플)", brand:"브랜드B", price:59000, added:"2026-12-18",
-    image:"", links:["https://www.musinsa.com"], post:"https://www.youtube.com",
-    alt:[{name:"같은 핏 다른 색상", url:"https://www.musinsa.com"}], note:"" },
-  { id:"i003", member:"소라", situation:"스케줄", part:"상의", name:"크롭 니트 가디건 (샘플)", brand:"브랜드A", price:48000, added:"2026-12-17",
-    image:"", links:["https://www.musinsa.com"], post:"https://www.instagram.com",
-    alt:[], note:"" },
-  { id:"i002", member:"유리", situation:"사복", part:"상의", name:"오버핏 후디 (샘플)", brand:"브랜드B", price:42000, added:"2026-12-16",
-    image:"", links:["https://www.coupang.com"], post:"https://www.youtube.com",
-    alt:[{name:"비슷한 오버핏 후디", url:"https://www.coupang.com"}], note:"" },
-  { id:"i001", member:"하나", situation:"스케줄", part:"상의", name:"레이어드 니트 (샘플)", brand:"브랜드A", price:39000, added:"2026-12-15",
-    image:"", links:["https://www.musinsa.com"], post:"https://www.instagram.com",
-    alt:[], note:"" }
 ];
 
 /* =====================================================================
