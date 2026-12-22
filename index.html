@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dig Up TWS's Closet!</title>
+<title>아이돌 패션 아이템 모음</title>
 <meta name="description" content="아이돌이 입은 패션 아이템을 멤버별, 카테고리별로 모아보고 구매 링크와 착용 게시물을 한 번에 확인하세요.">
 <style>
 :root{
@@ -105,7 +105,7 @@ footer p{margin:4px 0}
 
 <footer>
   <p id="footDisclosure"></p>
-  <p>기재된 가격은 정가 기준 가격입니다. 이 사이트는 해당 아이돌 및 소속사와 관련이 없는 팬 제작 비공식 사이트입니다.</p>
+  <p>가격과 재고는 판매처에서 변동될 수 있어요. 이 사이트는 해당 아이돌 및 소속사와 관련이 없는 팬 정보 사이트입니다.</p>
 </footer>
 
 <div class="overlay" id="overlay" aria-hidden="true">
@@ -122,11 +122,11 @@ footer p{margin:4px 0}
      (예: members 에 "지수" 추가, parts 에서 "가방" 삭제)
    - 이름을 바꾸면 아래 아이템 목록의 같은 이름도 함께 바꿔야 필터에 잡혀요. */
 const SETTINGS = {
-  siteTitle: "투어스 옷장 파헤치기!",
-  siteDesc: "투어스가 착용한 패션 아이템, 어디 거야?",
-  members: ["신유", "도훈", "영재", "한진", "지훈", "경민"],
+  siteTitle: "아이돌 패션 아이템 모음",
+  siteDesc: "샘플그룹이 입은 옷, 어디 거야? 멤버별로 한눈에 찾아보세요.",
+  members: ["하나", "유리", "소라", "미나"],
   situations: ["사복", "스케줄"],
-  parts: ["아우터", "상의", "하의", "신발", "모자", "가방", "기타"],
+  parts: ["상의", "하의", "아우터", "신발", "가방", "액세서리"],
   disclosure: "이 사이트의 일부 링크는 제휴(파트너스) 링크이며, 구매 시 운영자가 일정 수수료를 지급받을 수 있습니다.",
 
   /* 인기순(클릭 많은 순)을 쓰려면 아래에 클릭 집계 주소를 넣어야 해요.
@@ -143,15 +143,37 @@ const SETTINGS = {
    - part     : 위 parts 중 하나와 똑같이
    - price    : 숫자만 (모르면 0)
    - added    : 사이트에 등록한 날짜 "YYYY-MM-DD" (최신 등록순 기준)
-   - image    : 상품 사진 주소 (쇼핑몰/파트너스 제공 이미지). 비워두면 기본 표시
+   - image    : 상품 사진. https 주소 또는 같은 저장소에 올린 파일 이름(예: "i001.jpg", 대소문자 포함 똑같이). 비워두면 구매 링크 첫 번째 상품의 대표 이미지를 자동으로 찾아보고, 안 되면 기본 표시
    - links    : 구매 링크 목록. 여러 개 가능 ["링크1", "링크2"] (모두 "구매하기" 버튼으로 표시)
    - post     : 착용 게시물/영상 링크 (없으면 "")
    - alt      : 품절 대비 비슷한 상품 [{ name:"이름", url:"링크" }], 없으면 []
    - note     : 한 줄 메모 (없으면 "")
    ※ 아래 데이터와 링크는 전부 샘플입니다. 실제 내용으로 바꿔주세요. */
 const ITEMS = [
-  { id:"0001", member:"영재", situation:"사복", part:"상의", name:"[톰벌스데이] 레시피 로고 하프 티셔츠 그레이", brand:"톰벌스데이", price:54000, added:"2026-6-10",
-    image:"https://musinsa.onelink.me/ANAQ/pumic5n2", links:["https://www.musinsa.com/products/5972779"], post:"https://weverse.io/tws/artist/2-175890659?hl=ko"},
+  { id:"i008", member:"미나", situation:"스케줄", part:"가방", name:"미니 크로스백 (샘플)", brand:"브랜드F", price:89000, added:"2026-12-22",
+    image:"", links:["https://www.coupang.com"], post:"https://www.instagram.com",
+    alt:[{name:"비슷한 미니 크로스백", url:"https://www.coupang.com"}], note:"출근길 직캠에서 착용" },
+  { id:"i007", member:"소라", situation:"사복", part:"신발", name:"청키 스니커즈 (샘플)", brand:"브랜드E", price:129000, added:"2026-12-21",
+    image:"", links:["https://www.musinsa.com","https://www.coupang.com"], post:"https://www.youtube.com",
+    alt:[], note:"" },
+  { id:"i006", member:"유리", situation:"스케줄", part:"아우터", name:"숏 패딩 점퍼 (샘플)", brand:"브랜드D", price:189000, added:"2026-12-20",
+    image:"", links:["https://www.musinsa.com"], post:"https://www.instagram.com",
+    alt:[{name:"가격 낮춘 비슷한 패딩", url:"https://www.musinsa.com"}], note:"" },
+  { id:"i005", member:"하나", situation:"사복", part:"액세서리", name:"울 머플러 (샘플)", brand:"브랜드C", price:35000, added:"2026-12-19",
+    image:"", links:["https://www.coupang.com"], post:"https://www.instagram.com",
+    alt:[], note:"" },
+  { id:"i004", member:"미나", situation:"사복", part:"하의", name:"와이드 데님 팬츠 (샘플)", brand:"브랜드B", price:59000, added:"2026-12-18",
+    image:"", links:["https://www.musinsa.com"], post:"https://www.youtube.com",
+    alt:[{name:"같은 핏 다른 색상", url:"https://www.musinsa.com"}], note:"" },
+  { id:"i003", member:"소라", situation:"스케줄", part:"상의", name:"크롭 니트 가디건 (샘플)", brand:"브랜드A", price:48000, added:"2026-12-17",
+    image:"", links:["https://www.musinsa.com"], post:"https://www.instagram.com",
+    alt:[], note:"" },
+  { id:"i002", member:"유리", situation:"사복", part:"상의", name:"오버핏 후디 (샘플)", brand:"브랜드B", price:42000, added:"2026-12-16",
+    image:"", links:["https://www.coupang.com"], post:"https://www.youtube.com",
+    alt:[{name:"비슷한 오버핏 후디", url:"https://www.coupang.com"}], note:"" },
+  { id:"i001", member:"하나", situation:"스케줄", part:"상의", name:"레이어드 니트 (샘플)", brand:"브랜드A", price:39000, added:"2026-12-15",
+    image:"", links:["https://www.musinsa.com"], post:"https://www.instagram.com",
+    alt:[], note:"" }
 ];
 
 /* =====================================================================
@@ -175,6 +197,11 @@ let clickCounts = {};
 const $ = id => document.getElementById(id);
 
 function isUrl(u){ return typeof u === "string" && /^https?:\/\//i.test(u); }
+/* 사진: https 주소 또는 같은 저장소에 올린 파일 이름(예: "i001.jpg") */
+function isImg(u){
+  if(isUrl(u)) return true;
+  return typeof u === "string" && /^[\w\-.가-힣]+\.(jpe?g|png|webp|gif|avif)$/i.test(u) && !u.startsWith(".");
+}
 function won(n){ return n > 0 ? n.toLocaleString("ko-KR") + "원" : "가격 확인 필요"; }
 function h(tag, cls, text){
   const e = document.createElement(tag);
@@ -208,6 +235,53 @@ function linkBtn(url, text, cls, sponsored, itemId){
   if(itemId) a.addEventListener("click", () => trackClick(itemId));
   return a;
 }
+/* ----- 사진 자동 가져오기 (image가 비어 있을 때) -----
+   구매 링크 첫 번째 상품 페이지의 대표 이미지를 외부 서비스(Microlink)로 찾아봅니다.
+   쇼핑몰이 막아 두었거나 무료 한도를 넘으면 실패할 수 있고, 그땐 기본 표시가 유지됩니다.
+   자동으로 안 뜨는 아이템은 image에 직접 넣어주세요. */
+const AUTO_IMAGE = true;
+const META_API = "https://api.microlink.io/?url=";
+const OK_TTL = 7 * 24 * 3600 * 1000, FAIL_TTL = 3600 * 1000;
+function autoLink(item){ return (item.links || []).find(isUrl) || ""; }
+function readCache(url){
+  try{
+    const v = JSON.parse(localStorage.getItem("ogimg:" + url) || "null");
+    if(v && Date.now() - v.t < (v.img ? OK_TTL : FAIL_TTL)) return v;
+  }catch(e){}
+  return null;
+}
+function writeCache(url, img){
+  try{ localStorage.setItem("ogimg:" + url, JSON.stringify({ t: Date.now(), img: img })); }catch(e){}
+}
+async function autoImage(item){
+  const url = autoLink(item);
+  if(!url) return "";
+  const c = readCache(url);
+  if(c) return c.img;
+  let img = "";
+  try{
+    const r = await fetch(META_API + encodeURIComponent(url));
+    if(r.ok){
+      const j = await r.json();
+      const u = j && j.data && j.data.image && j.data.image.url;
+      if(isUrl(u)) img = u;
+    }
+  }catch(e){}
+  writeCache(url, img);
+  return img;
+}
+const lazyObserver = "IntersectionObserver" in window
+  ? new IntersectionObserver(entries => entries.forEach(e => {
+      if(!e.isIntersecting) return;
+      lazyObserver.unobserve(e.target);
+      const fn = e.target._auto; e.target._auto = null;
+      if(fn) fn();
+    }), { rootMargin: "200px" })
+  : null;
+function lazyLoad(box, fn){
+  box._auto = fn;
+  if(lazyObserver) lazyObserver.observe(box); else fn();
+}
 function thumb(item){
   const box = h("div", "thumb");
   const fallback = () => {
@@ -217,13 +291,19 @@ function thumb(item){
     ph.style.background = "linear-gradient(135deg,rgb("+g+","+g+","+g+"),rgb("+(g-45)+","+(g-45)+","+(g-45)+"))";
     box.appendChild(ph);
   };
-  if(isUrl(item.image)){
+  const showImg = src => {
     const img = document.createElement("img");
-    img.src = item.image; img.alt = item.name; img.loading = "lazy";
+    img.src = src; img.alt = item.name; img.loading = "lazy";
     img.referrerPolicy = "no-referrer";
     img.onerror = fallback;
+    box.textContent = "";
     box.appendChild(img);
-  } else { fallback(); }
+  };
+  if(isImg(item.image)){ showImg(item.image); return box; }
+  fallback();
+  if(AUTO_IMAGE && autoLink(item)){
+    lazyLoad(box, () => autoImage(item).then(src => { if(src) showImg(src); }));
+  }
   return box;
 }
 
