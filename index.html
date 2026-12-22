@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>아이돌 패션 아이템 모음</title>
-<meta name="description" content="아이돌이 입은 패션 아이템을 멤버별, 카테고리별로 모아보고 구매 링크와 착용 게시물을 한 번에 확인하세요.">
+<title>Dig Up TWS's Closet!</title>
+<meta name="description" content="투어스가 입은 패션 아이템을 멤버별, 카테고리별로 모아보고 구매 링크와 착용 게시물을 한 번에 확인하세요.">
 <style>
 :root{
   --bg:#f6f6f6; --card:#fff; --text:#111; --sub:#777; --line:#e2e2e2;
@@ -105,7 +105,7 @@ footer p{margin:4px 0}
 
 <footer>
   <p id="footDisclosure"></p>
-  <p>가격과 재고는 판매처에서 변동될 수 있어요. 이 사이트는 해당 아이돌 및 소속사와 관련이 없는 팬 정보 사이트입니다.</p>
+  <p>가격은 정가를 기준으로 기재하였습니다. 이 사이트는 해당 아이돌 및 소속사와 관련이 없는 팬 제작 사이트입니다.</p>
 </footer>
 
 <div class="overlay" id="overlay" aria-hidden="true">
@@ -122,11 +122,11 @@ footer p{margin:4px 0}
      (예: members 에 "지수" 추가, parts 에서 "가방" 삭제)
    - 이름을 바꾸면 아래 아이템 목록의 같은 이름도 함께 바꿔야 필터에 잡혀요. */
 const SETTINGS = {
-  siteTitle: "아이돌 패션 아이템 모음",
-  siteDesc: "샘플그룹이 입은 옷, 어디 거야? 멤버별로 한눈에 찾아보세요.",
-  members: ["하나", "유리", "소라", "미나"],
+  siteTitle: "투어스 옷장 파헤치기!",
+  siteDesc: "투어스가 입은 옷, 어디 거야?",
+  members: ["신유", "도훈", "영재", "한진", "지훈", "경민"],
   situations: ["사복", "스케줄"],
-  parts: ["상의", "하의", "아우터", "신발", "가방", "액세서리"],
+  parts: ["아우터", "상의", "하의", "모자", "신발", "가방", "기타"],
   disclosure: "이 사이트의 일부 링크는 제휴(파트너스) 링크이며, 구매 시 운영자가 일정 수수료를 지급받을 수 있습니다.",
 
   /* 인기순(클릭 많은 순)을 쓰려면 아래에 클릭 집계 주소를 넣어야 해요.
